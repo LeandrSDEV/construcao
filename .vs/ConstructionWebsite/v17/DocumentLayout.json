@@ -1,0 +1,60 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Desenvolvedor\\ConstructionWebsite\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{71331B0D-C5DB-A680-88BE-DED597D6315C}|ConstructionWebsite.csproj|c:\\desenvolvedor\\constructionwebsite\\views\\admin\\creategallery.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{71331B0D-C5DB-A680-88BE-DED597D6315C}|ConstructionWebsite.csproj|solutionrelative:views\\admin\\creategallery.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{71331B0D-C5DB-A680-88BE-DED597D6315C}|ConstructionWebsite.csproj|c:\\desenvolvedor\\constructionwebsite\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{71331B0D-C5DB-A680-88BE-DED597D6315C}|ConstructionWebsite.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 193,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Desenvolvedor\\ConstructionWebsite\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Desenvolvedor\\ConstructionWebsite\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-10-09T04:18:03.115Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 207,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CreateGallery.cshtml",
+              "DocumentMoniker": "C:\\Desenvolvedor\\ConstructionWebsite\\Views\\Admin\\CreateGallery.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\CreateGallery.cshtml",
+              "ToolTip": "C:\\Desenvolvedor\\ConstructionWebsite\\Views\\Admin\\CreateGallery.cshtml",
+              "RelativeToolTip": "Views\\Admin\\CreateGallery.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAkAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-09T15:52:53.229Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

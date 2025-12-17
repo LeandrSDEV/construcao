@@ -1,0 +1,221 @@
+@model IEnumerable<ConstructionWebsite.Models.Product>
+
+@{
+    ViewData["Title"] = "Produtos - Pré-moldados e Formas de Construção";
+}
+
+<div class="products-page">
+    <!-- Header Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Nossos Produtos</h1>
+        <p class="lead text-light">Produtos pré-moldados de alta qualidade para construção civil</p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var product in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-custom h-100 product-card">
+                        @if (!string.IsNullOrEmpty(product.ImageURL))
+                        {
+                            <div class="product-image">
+                                <img src="@product.ImageURL" alt="@product.Name" class="img-fluid">
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="product-image-placeholder">
+                                <i class="fas fa-image fa-3x text-light"></i>
+                            </div>
+                        }
+                        
+                        <div class="card-body p-4">
+                            <h4 class="fw-semibold mb-3">@product.Name</h4>
+                            @if (!string.IsNullOrEmpty(product.Description))
+                            {
+                                <p class="text-light mb-4">@product.Description</p>
+                            }
+                            
+                            <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                                <i class="fas fa-envelope me-2"></i>Solicitar Orçamento
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <!-- Default Products when database is empty -->
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom h-100 product-card">
+                    <div class="product-image">
+                        <img src="~/images/formas_construcao.png" alt="Formas para Calha" class="img-fluid">
+                    </div>
+                    <div class="card-body p-4">
+                        <h4 class="fw-semibold mb-3">Formas para Calha</h4>
+                        <p class="text-light mb-4">
+                            Formas especializadas para produção de calhas de concreto em diversos tamanhos e formatos.
+                            Ideal para projetos residenciais e comerciais.
+                        </p>
+                        <div class="features mb-4">
+                            <small class="text-light">
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Diversos tamanhos<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Alta durabilidade<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Acabamento perfeito
+                            </small>
+                        </div>
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                            <i class="fas fa-envelope me-2"></i>Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom h-100 product-card">
+                    <div class="product-image-placeholder">
+                        <i class="fas fa-road fa-4x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <h4 class="fw-semibold mb-3">Meio-fio Pré-moldado</h4>
+                        <p class="text-light mb-4">
+                            Meio-fios pré-moldados em concreto para delimitação de vias e calçadas.
+                            Produzidos conforme normas técnicas.
+                        </p>
+                        <div class="features mb-4">
+                            <small class="text-light">
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Conforme normas ABNT<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Resistente às intempéries<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Instalação rápida
+                            </small>
+                        </div>
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                            <i class="fas fa-envelope me-2"></i>Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom h-100 product-card">
+                    <div class="product-image-placeholder">
+                        <i class="fas fa-industry fa-4x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <h4 class="fw-semibold mb-3">Elementos Pré-moldados</h4>
+                        <p class="text-light mb-4">
+                            Diversos elementos pré-moldados para construção civil, incluindo blocos,
+                            lajes e peças estruturais personalizadas.
+                        </p>
+                        <div class="features mb-4">
+                            <small class="text-light">
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Projetos personalizados<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Alta resistência<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Entrega programada
+                            </small>
+                        </div>
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                            <i class="fas fa-envelope me-2"></i>Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom h-100 product-card">
+                    <div class="product-image-placeholder">
+                        <i class="fas fa-water fa-4x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <h4 class="fw-semibold mb-3">Canaletas e Sarjetas</h4>
+                        <p class="text-light mb-4">
+                            Canaletas e sarjetas pré-moldadas para drenagem urbana e industrial.
+                            Diversos modelos e capacidades disponíveis.
+                        </p>
+                        <div class="features mb-4">
+                            <small class="text-light">
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Excelente drenagem<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Fácil manutenção<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Longa durabilidade
+                            </small>
+                        </div>
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                            <i class="fas fa-envelope me-2"></i>Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom h-100 product-card">
+                    <div class="product-image-placeholder">
+                        <i class="fas fa-cube fa-4x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <h4 class="fw-semibold mb-3">Blocos Especiais</h4>
+                        <p class="text-light mb-4">
+                            Blocos de concreto especiais para diversas aplicações na construção civil.
+                            Formatos e dimensões personalizadas.
+                        </p>
+                        <div class="features mb-4">
+                            <small class="text-light">
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Medidas precisas<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Acabamento uniforme<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Controle de qualidade
+                            </small>
+                        </div>
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                            <i class="fas fa-envelope me-2"></i>Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card-custom h-100 product-card">
+                    <div class="product-image-placeholder">
+                        <i class="fas fa-tools fa-4x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <h4 class="fw-semibold mb-3">Formas Personalizadas</h4>
+                        <p class="text-light mb-4">
+                            Desenvolvimento de formas especiais para projetos únicos.
+                            Consultoria técnica incluída no desenvolvimento.
+                        </p>
+                        <div class="features mb-4">
+                            <small class="text-light">
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Projeto exclusivo<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Consultoria técnica<br>
+                                <i class="fas fa-check me-1" style="color: var(--primary-orange);"></i> Suporte completo
+                            </small>
+                        </div>
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                            <i class="fas fa-envelope me-2"></i>Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5 mt-5">
+        <div class="text-center">
+            <div class="card-custom p-5">
+                <h2 class="fw-bold mb-3">Precisa de um Produto Personalizado?</h2>
+                <p class="text-light mb-4 lead">
+                    Desenvolvemos soluções sob medida para suas necessidades específicas de construção.
+                </p>
+                <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom btn-lg">
+                    <i class="fas fa-drafting-compass me-2"></i>Solicitar Projeto Personalizado
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+

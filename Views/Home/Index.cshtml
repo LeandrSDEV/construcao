@@ -1,0 +1,150 @@
+@{
+    ViewData["Title"] = "Início - Especialistas em Construção";
+}
+
+<!-- Hero Section -->
+<section class="hero-section py-5 mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <div class="hero-content fade-in-up">
+                <h1 class="display-4 fw-bold mb-4">
+                    Especialistas em <span style="color: var(--primary-orange);">Construção</span> e Reparos
+                </h1>
+                <p class="lead mb-4" style="color: var(--gray-text);">
+                    Oferecemos serviços especializados em reparo de betoneiras e criação de formas para construção. 
+                    Produtos pré-moldados de alta qualidade para seus projetos.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="@Url.Action("Index", "Services")" class="btn btn-primary-custom">
+                        <i class="fas fa-tools me-2"></i>Nossos Serviços
+                    </a>
+                    <a href="@Url.Action("Index", "Contact")" class="btn btn-outline-light">
+                        <i class="fas fa-phone me-2"></i>Entre em Contato
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="hero-image text-center">
+                <img src="~/images/betoneira_nova.png" alt="Betoneira profissional" class="img-fluid rounded-3 shadow-lg" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Preview -->
+<section class="services-preview py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Nossos Principais Serviços</h2>
+        <p class="text-light">Soluções completas para suas necessidades de construção</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card-custom h-100 p-4 text-center">
+                <div class="service-icon mb-3">
+                    <i class="fas fa-wrench fa-3x" style="color: var(--primary-orange);"></i>
+                </div>
+                <h4 class="fw-semibold mb-3">Reparo de Betoneiras</h4>
+                <p class="text-light mb-4">
+                    Manutenção e reparo especializado em betoneiras de todos os tipos e marcas. 
+                    Serviço rápido e confiável.
+                </p>
+                <a href="@Url.Action("Index", "Services")" class="btn btn-outline-light btn-sm">
+                    Saiba Mais <i class="fas fa-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card-custom h-100 p-4 text-center">
+                <div class="service-icon mb-3">
+                    <i class="fas fa-industry fa-3x" style="color: var(--primary-orange);"></i>
+                </div>
+                <h4 class="fw-semibold mb-3">Formas de Construção</h4>
+                <p class="text-light mb-4">
+                    Criação de formas para calhas, pré-moldados, meio-fio e outros elementos 
+                    de construção sob medida.
+                </p>
+                <a href="@Url.Action("Index", "Products")" class="btn btn-outline-light btn-sm">
+                    Ver Produtos <i class="fas fa-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card-custom h-100 p-4 text-center">
+                <div class="service-icon mb-3">
+                    <i class="fas fa-images fa-3x" style="color: var(--primary-orange);"></i>
+                </div>
+                <h4 class="fw-semibold mb-3">Galeria de Trabalhos</h4>
+                <p class="text-light mb-4">
+                    Confira nossos trabalhos realizados com fotos antes e depois. 
+                    Qualidade comprovada em cada projeto.
+                </p>
+                <a href="@Url.Action("Index", "Gallery")" class="btn btn-outline-light btn-sm">
+                    Ver Galeria <i class="fas fa-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Preview -->
+<section class="products-preview py-5 mt-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <div class="products-image text-center">
+                <img src="~/images/formas_construcao.png" alt="Formas de construção" class="img-fluid rounded-3 shadow-lg" style="max-height: 400px;">
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="products-content">
+                <h2 class="fw-bold mb-4">Produtos Pré-Moldados de Qualidade</h2>
+                <p class="text-light mb-4">
+                    Fabricamos uma ampla gama de produtos pré-moldados para construção civil, 
+                    incluindo calhas, meio-fios, e elementos estruturais personalizados.
+                </p>
+                
+                <div class="features-list">
+                    <div class="feature-item d-flex align-items-center mb-3">
+                        <i class="fas fa-check-circle me-3" style="color: var(--primary-orange);"></i>
+                        <span>Materiais de alta qualidade</span>
+                    </div>
+                    <div class="feature-item d-flex align-items-center mb-3">
+                        <i class="fas fa-check-circle me-3" style="color: var(--primary-orange);"></i>
+                        <span>Produtos sob medida</span>
+                    </div>
+                    <div class="feature-item d-flex align-items-center mb-3">
+                        <i class="fas fa-check-circle me-3" style="color: var(--primary-orange);"></i>
+                        <span>Entrega rápida</span>
+                    </div>
+                    <div class="feature-item d-flex align-items-center mb-4">
+                        <i class="fas fa-check-circle me-3" style="color: var(--primary-orange);"></i>
+                        <span>Preços competitivos</span>
+                    </div>
+                </div>
+                
+                <a href="@Url.Action("Index", "Products")" class="btn btn-primary-custom">
+                    <i class="fas fa-boxes me-2"></i>Ver Todos os Produtos
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 mt-5">
+    <div class="text-center">
+        <div class="card-custom p-5">
+            <h2 class="fw-bold mb-3">Pronto para Começar seu Projeto?</h2>
+            <p class="text-light mb-4 lead">
+                Entre em contato conosco e receba um orçamento personalizado para suas necessidades.
+            </p>
+            <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom btn-lg">
+                <i class="fas fa-envelope me-2"></i>Solicitar Orçamento
+            </a>
+        </div>
+    </div>
+</section>
+

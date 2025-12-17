@@ -1,0 +1,244 @@
+@model IEnumerable<ConstructionWebsite.Models.Service>
+
+@{
+    ViewData["Title"] = "Serviços - Reparo de Betoneiras e Construção";
+}
+
+<div class="services-page">
+    <!-- Header Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Nossos Serviços</h1>
+        <p class="lead text-light">Soluções especializadas em reparo e construção com qualidade garantida</p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var service in Model)
+            {
+                <div class="col-lg-6">
+                    <div class="card-custom h-100 service-card p-4">
+                        <div class="service-header d-flex align-items-center mb-3">
+                            <div class="service-icon me-3">
+                                <i class="fas fa-tools fa-2x" style="color: var(--primary-orange);"></i>
+                            </div>
+                            <h3 class="fw-semibold mb-0">@service.Name</h3>
+                        </div>
+                        
+                        @if (!string.IsNullOrEmpty(service.Description))
+                        {
+                            <p class="text-light mb-4">@service.Description</p>
+                        }
+                        
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                            <i class="fas fa-envelope me-2"></i>Solicitar Orçamento
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <!-- Default Services when database is empty -->
+        <div class="row g-4">
+            <!-- Reparo de Betoneiras -->
+            <div class="col-lg-6">
+                <div class="card-custom h-100 service-card">
+                    <div class="service-image">
+                        <img src="~/images/betoneira.png" alt="Reparo de Betoneiras" class="img-fluid">
+                        <div class="service-overlay">
+                            <i class="fas fa-wrench fa-3x"></i>
+                        </div>
+                    </div>
+                    <div class="service-content p-4">
+                        <h3 class="fw-semibold mb-3">Reparo de Betoneiras</h3>
+                        <p class="text-light mb-4">
+                            Serviço especializado em manutenção e reparo de betoneiras de todas as marcas e modelos.
+                            Nossa equipe técnica qualificada garante o melhor desempenho do seu equipamento.
+                        </p>
+                        
+                        <div class="service-features mb-4">
+                            <div class="feature-item d-flex align-items-center mb-2">
+                                <i class="fas fa-check-circle me-2" style="color: var(--primary-orange);"></i>
+                                <span>Diagnóstico completo gratuito</span>
+                            </div>
+                            <div class="feature-item d-flex align-items-center mb-2">
+                                <i class="fas fa-check-circle me-2" style="color: var(--primary-orange);"></i>
+                                <span>Peças originais e compatíveis</span>
+                            </div>
+                            <div class="feature-item d-flex align-items-center mb-2">
+                                <i class="fas fa-check-circle me-2" style="color: var(--primary-orange);"></i>
+                                <span>Garantia de 6 meses no serviço</span>
+                            </div>
+                            <div class="feature-item d-flex align-items-center">
+                                <i class="fas fa-check-circle me-2" style="color: var(--primary-orange);"></i>
+                                <span>Atendimento em campo disponível</span>
+                            </div>
+                        </div>
+                        
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                            <i class="fas fa-tools me-2"></i>Solicitar Reparo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Criação de Formas -->
+            <div class="col-lg-6">
+                <div class="card-custom h-100 service-card">
+                    <div class="service-image">
+                        <img src="~/images/formas_construcao.png" alt="Criação de Formas" class="img-fluid">
+                        <div class="service-overlay">
+                            <i class="fas fa-industry fa-3x"></i>
+                        </div>
+                    </div>
+                    <div class="service-content p-4">
+                        <h3 class="fw-semibold mb-3">Criação de Formas de Construção</h3>
+                        <p class="text-light mb-4">
+                            Desenvolvimento e fabricação de formas personalizadas para calhas, pré-moldados,
+                            meio-fio e outros elementos de construção civil sob medida.
+                        </p>
+                        
+                        <div class="service-features mb-4">
+                            <div class="feature-item d-flex align-items-center mb-2">
+                                <i class="fas fa-check-circle me-2" style="color: var(--primary-orange);"></i>
+                                <span>Projeto técnico personalizado</span>
+                            </div>
+                            <div class="feature-item d-flex align-items-center mb-2">
+                                <i class="fas fa-check-circle me-2" style="color: var(--primary-orange);"></i>
+                                <span>Materiais de alta qualidade</span>
+                            </div>
+                            <div class="feature-item d-flex align-items-center mb-2">
+                                <i class="fas fa-check-circle me-2" style="color: var(--primary-orange);"></i>
+                                <span>Precisão dimensional garantida</span>
+                            </div>
+                            <div class="feature-item d-flex align-items-center">
+                                <i class="fas fa-check-circle me-2" style="color: var(--primary-orange);"></i>
+                                <span>Suporte técnico completo</span>
+                            </div>
+                        </div>
+                        
+                        <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom">
+                            <i class="fas fa-drafting-compass me-2"></i>Solicitar Projeto
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Services Row -->
+        <div class="row g-4 mt-4">
+            <div class="col-lg-4">
+                <div class="card-custom h-100 service-card-small p-4 text-center">
+                    <div class="service-icon mb-3">
+                        <i class="fas fa-road fa-3x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <h4 class="fw-semibold mb-3">Instalação de Meio-fio</h4>
+                    <p class="text-light mb-4">
+                        Serviço completo de instalação de meio-fio pré-moldado com equipe especializada
+                        e equipamentos adequados.
+                    </p>
+                    <a href="@Url.Action("Index", "Contact")" class="btn btn-outline-light btn-sm">
+                        Saiba Mais <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-custom h-100 service-card-small p-4 text-center">
+                    <div class="service-icon mb-3">
+                        <i class="fas fa-water fa-3x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <h4 class="fw-semibold mb-3">Sistemas de Drenagem</h4>
+                    <p class="text-light mb-4">
+                        Desenvolvimento e instalação de sistemas de drenagem urbana com canaletas
+                        e sarjetas pré-moldadas.
+                    </p>
+                    <a href="@Url.Action("Index", "Contact")" class="btn btn-outline-light btn-sm">
+                        Saiba Mais <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-custom h-100 service-card-small p-4 text-center">
+                    <div class="service-icon mb-3">
+                        <i class="fas fa-clipboard-check fa-3x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <h4 class="fw-semibold mb-3">Consultoria Técnica</h4>
+                    <p class="text-light mb-4">
+                        Consultoria especializada para projetos de construção civil com foco em
+                        soluções pré-moldadas e otimização de processos.
+                    </p>
+                    <a href="@Url.Action("Index", "Contact")" class="btn btn-outline-light btn-sm">
+                        Saiba Mais <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Process Section -->
+    <section class="process-section py-5 mt-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Como Trabalhamos</h2>
+            <p class="text-light">Nosso processo garante qualidade e satisfação em cada projeto</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="process-step text-center">
+                    <div class="step-number">1</div>
+                    <h5 class="fw-semibold mt-3 mb-2">Contato Inicial</h5>
+                    <p class="text-light">Entre em contato conosco e descreva sua necessidade</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="process-step text-center">
+                    <div class="step-number">2</div>
+                    <h5 class="fw-semibold mt-3 mb-2">Avaliação Técnica</h5>
+                    <p class="text-light">Nossa equipe faz uma avaliação detalhada do projeto</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="process-step text-center">
+                    <div class="step-number">3</div>
+                    <h5 class="fw-semibold mt-3 mb-2">Proposta Personalizada</h5>
+                    <p class="text-light">Elaboramos uma proposta técnica e comercial detalhada</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="process-step text-center">
+                    <div class="step-number">4</div>
+                    <h5 class="fw-semibold mt-3 mb-2">Execução</h5>
+                    <p class="text-light">Realizamos o serviço com qualidade e no prazo acordado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5 mt-5">
+        <div class="text-center">
+            <div class="card-custom p-5">
+                <h2 class="fw-bold mb-3">Precisa de Nossos Serviços?</h2>
+                <p class="text-light mb-4 lead">
+                    Entre em contato conosco e receba um atendimento personalizado para seu projeto.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom btn-lg">
+                        <i class="fas fa-envelope me-2"></i>Solicitar Orçamento
+                    </a>
+                    <a href="@Url.Action("Index", "Gallery")" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-images me-2"></i>Ver Trabalhos Realizados
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+

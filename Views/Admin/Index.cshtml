@@ -1,0 +1,94 @@
+@model IEnumerable<ConstructionWebsite.Models.Contact>
+
+@{
+    ViewData["Title"] = "Painel Administrativo";
+}
+
+<div class="admin-dashboard-container">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Painel Administrativo</h1>
+        <p class="lead text-light">Gerencie seu site de construção</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card-custom p-4 text-center">
+                <i class="fas fa-boxes fa-3x mb-3" style="color: var(--primary-orange);"></i>
+                <h4 class="fw-semibold">Produtos</h4>
+                <p class="text-light">Gerenciar catálogo de produtos</p>
+                <a asp-action="Products" class="btn btn-outline-light btn-sm">Ver Produtos</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-custom p-4 text-center">
+                <i class="fas fa-tools fa-3x mb-3" style="color: var(--primary-orange);"></i>
+                <h4 class="fw-semibold">Serviços</h4>
+                <p class="text-light">Gerenciar serviços oferecidos</p>
+                <a asp-action="Services" class="btn btn-outline-light btn-sm">Ver Serviços</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-custom p-4 text-center">
+                <i class="fas fa-images fa-3x mb-3" style="color: var(--primary-orange);"></i>
+                <h4 class="fw-semibold">Galeria</h4>
+                <p class="text-light">Gerenciar imagens de projetos</p>
+                <a asp-action="Gallery" class="btn btn-outline-light btn-sm">Ver Galeria</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Contatos Recebidos</h2>
+        <p class="text-light">Mensagens enviadas pelos visitantes do site</p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-dark table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th>Mensagem</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Phone)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Message)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ContactDate)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center" role="alert">
+            Nenhum contato recebido ainda.
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Adicionar animações aos elementos quando carregam
+        document.addEventListener(\'DOMContentLoaded\', function() {
+            const elements = document.querySelectorAll(\.card-custom, \.table-responsive\');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add(\'fade-in-up\');
+                }, index * 100);
+            });
+        });
+    </script>
+}
+

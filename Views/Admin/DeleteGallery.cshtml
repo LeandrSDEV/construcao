@@ -1,0 +1,38 @@
+@model ConstructionWebsite.Models.Gallery
+
+@{
+    ViewData["Title"] = "Excluir Item da Galeria";
+}
+
+<div class="admin-form-container">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Excluir Item da Galeria</h1>
+        <p class="lead text-muted">Tem certeza que deseja excluir este item da galeria?</p>
+    </div>
+
+    <div class="card-custom p-4">
+        <dl class="row">
+            <dt class="col-sm-4">Serviço:</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Service.Name)</dd>
+            <dt class="col-sm-4">Descrição:</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Description)</dd>
+            <dt class="col-sm-4">URL Imagem Antes:</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.BeforeImageURL)</dd>
+            <dt class="col-sm-4">URL Imagem Depois:</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.AfterImageURL)</dd>
+        </dl>
+
+        <form asp-action="DeleteGallery">
+            <input type="hidden" asp-for="ImageID" />
+            <div class="d-flex justify-content-between mt-4">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash-alt me-2"></i>Excluir
+                </button>
+                <a asp-action="Gallery" class="btn btn-secondary-custom">
+                    <i class="fas fa-arrow-left me-2"></i>Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+

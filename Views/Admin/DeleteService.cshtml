@@ -1,0 +1,33 @@
+@model ConstructionWebsite.Models.Service
+
+@{
+    ViewData["Title"] = "Excluir Serviço";
+}
+
+<div class="admin-form-container">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Excluir Serviço</h1>
+        <p class="lead text-muted">Tem certeza que deseja excluir este serviço?</p>
+    </div>
+
+    <div class="card-custom p-4">
+        <dl class="row">
+            <dt class="col-sm-4">Nome:</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Name)</dd>
+            <dt class="col-sm-4">Descrição:</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Description)</dd>
+        </dl>
+
+        <form asp-action="DeleteService">
+            <input type="hidden" asp-for="ServiceID" />
+            <div class="d-flex justify-content-between mt-4">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash-alt me-2"></i>Excluir
+                </button>
+                <a asp-action="Services" class="btn btn-secondary-custom">
+                    <i class="fas fa-arrow-left me-2"></i>Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

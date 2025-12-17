@@ -1,0 +1,59 @@
+@model IEnumerable<ConstructionWebsite.Models.Product>
+
+@{
+    ViewData["Title"] = "Gerenciar Produtos";
+}
+
+<div class="admin-list-container">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Gerenciar Produtos</h1>
+        <p class="lead text-light">Adicione, edite ou exclua produtos do seu catálogo</p>
+    </div>
+
+    <p>
+        <a asp-action="CreateProduct" class="btn btn-primary-custom">
+            <i class="fas fa-plus-circle me-2"></i>Adicionar Novo Produto
+        </a>
+    </p>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-dark table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th>URL da Imagem</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ImageURL)</td>
+                            <td>
+                                <a asp-action="EditProduct" asp-route-id="@item.ProductID" class="btn btn-warning btn-sm me-2">
+                                    <i class="fas fa-edit"></i> Editar
+                                </a>
+                                <a asp-action="DeleteProduct" asp-route-id="@item.ProductID" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash-alt"></i> Excluir
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center" role="alert">
+            Nenhum produto cadastrado ainda.
+        </div>
+    }
+</div>
+

@@ -1,0 +1,283 @@
+@model IEnumerable<ConstructionWebsite.Models.Gallery>
+
+@{
+    ViewData["Title"] = "Galeria - Trabalhos Realizados";
+}
+
+<div class="gallery-page">
+    <!-- Header Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Galeria de Trabalhos</h1>
+        <p class="lead text-light">Confira nossos trabalhos realizados com fotos antes e depois</p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-6">
+                    <div class="card-custom gallery-item">
+                        <div class="gallery-header p-3">
+                            <h4 class="fw-semibold mb-1">@(item.Service?.Name ?? "Trabalho Realizado")</h4>
+                            @if (!string.IsNullOrEmpty(item.Description))
+                            {
+                                <p class="text-light mb-0">@item.Description</p>
+                            }
+                        </div>
+                        
+                        <div class="before-after-container">
+                            @if (!string.IsNullOrEmpty(item.BeforeImageURL))
+                            {
+                                <div class="before-section">
+                                    <div class="image-label">ANTES</div>
+                                    <img src="@item.BeforeImageURL" alt="Antes" class="img-fluid">
+                                </div>
+                            }
+                            
+                            @if (!string.IsNullOrEmpty(item.AfterImageURL))
+                            {
+                                <div class="after-section">
+                                    <div class="image-label">DEPOIS</div>
+                                    <img src="@item.AfterImageURL" alt="Depois" class="img-fluid">
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <!-- Default Gallery Items when database is empty -->
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card-custom gallery-item">
+                    <div class="gallery-header p-3">
+                        <h4 class="fw-semibold mb-1">Reparo de Betoneira Industrial</h4>
+                        <p class="text-light mb-0">Manutenção completa com substituição de peças e pintura</p>
+                    </div>
+                    
+                    <div class="before-after-container">
+                        <div class="before-section">
+                            <div class="image-label">ANTES</div>
+                            <div class="placeholder-image">
+                                <i class="fas fa-wrench fa-3x text-light"></i>
+                                <p class="mt-2 text-light">Betoneira com desgaste</p>
+                            </div>
+                        </div>
+                        
+                        <div class="after-section">
+                            <div class="image-label">DEPOIS</div>
+                            <img src="~/images/betoneira.png" alt="Betoneira reparada" class="img-fluid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card-custom gallery-item">
+                    <div class="gallery-header p-3">
+                        <h4 class="fw-semibold mb-1">Instalação de Formas para Calha</h4>
+                        <p class="text-light mb-0">Projeto personalizado para drenagem residencial</p>
+                    </div>
+                    
+                    <div class="before-after-container">
+                        <div class="before-section">
+                            <div class="image-label">ANTES</div>
+                            <div class="placeholder-image">
+                                <i class="fas fa-exclamation-triangle fa-3x text-light"></i>
+                                <p class="mt-2 text-light">Área sem drenagem</p>
+                            </div>
+                        </div>
+                        
+                        <div class="after-section">
+                            <div class="image-label">DEPOIS</div>
+                            <img src="~/images/formas_construcao.png" alt="Formas instaladas" class="img-fluid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card-custom gallery-item">
+                    <div class="gallery-header p-3">
+                        <h4 class="fw-semibold mb-1">Meio-fio Pré-moldado</h4>
+                        <p class="text-light mb-0">Instalação de meio-fio em via urbana</p>
+                    </div>
+                    
+                    <div class="before-after-container">
+                        <div class="before-section">
+                            <div class="image-label">ANTES</div>
+                            <div class="placeholder-image">
+                                <i class="fas fa-road fa-3x text-light"></i>
+                                <p class="mt-2 text-light">Via sem delimitação</p>
+                            </div>
+                        </div>
+                        
+                        <div class="after-section">
+                            <div class="image-label">DEPOIS</div>
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);">
+                                <i class="fas fa-road fa-3x text-white"></i>
+                                <p class="mt-2 text-white">Meio-fio instalado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card-custom gallery-item">
+                    <div class="gallery-header p-3">
+                        <h4 class="fw-semibold mb-1">Sistema de Drenagem</h4>
+                        <p class="text-light mb-0">Canaletas pré-moldadas para área industrial</p>
+                    </div>
+                    
+                    <div class="before-after-container">
+                        <div class="before-section">
+                            <div class="image-label">ANTES</div>
+                            <div class="placeholder-image">
+                                <i class="fas fa-tint fa-3x text-light"></i>
+                                <p class="mt-2 text-light">Problema de alagamento</p>
+                            </div>
+                        </div>
+                        
+                        <div class="after-section">
+                            <div class="image-label">DEPOIS</div>
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);">
+                                <i class="fas fa-water fa-3x text-white"></i>
+                                <p class="mt-2 text-white">Drenagem eficiente</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card-custom gallery-item">
+                    <div class="gallery-header p-3">
+                        <h4 class="fw-semibold mb-1">Elementos Pré-moldados</h4>
+                        <p class="text-light mb-0">Blocos especiais para projeto arquitetônico</p>
+                    </div>
+                    
+                    <div class="before-after-container">
+                        <div class="before-section">
+                            <div class="image-label">ANTES</div>
+                            <div class="placeholder-image">
+                                <i class="fas fa-drafting-compass fa-3x text-light"></i>
+                                <p class="mt-2 text-light">Projeto em desenvolvimento</p>
+                            </div>
+                        </div>
+                        
+                        <div class="after-section">
+                            <div class="image-label">DEPOIS</div>
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);">
+                                <i class="fas fa-cube fa-3x text-white"></i>
+                                <p class="mt-2 text-white">Elementos produzidos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card-custom gallery-item">
+                    <div class="gallery-header p-3">
+                        <h4 class="fw-semibold mb-1">Manutenção Preventiva</h4>
+                        <p class="text-light mb-0">Revisão completa de equipamentos</p>
+                    </div>
+                    
+                    <div class="before-after-container">
+                        <div class="before-section">
+                            <div class="image-label">ANTES</div>
+                            <div class="placeholder-image">
+                                <i class="fas fa-tools fa-3x text-light"></i>
+                                <p class="mt-2 text-light">Equipamento desgastado</p>
+                            </div>
+                        </div>
+                        
+                        <div class="after-section">
+                            <div class="image-label">DEPOIS</div>
+                            <div class="placeholder-image" style="background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);">
+                                <i class="fas fa-check-circle fa-3x text-white"></i>
+                                <p class="mt-2 text-white">Equipamento renovado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Stats Section -->
+    <section class="stats-section py-5 mt-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Nossos Números</h2>
+            <p class="text-light">Resultados que comprovam nossa experiência</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card text-center p-4">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-tools fa-3x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <h3 class="fw-bold mb-2">500+</h3>
+                    <p class="text-light">Reparos Realizados</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card text-center p-4">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-industry fa-3x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <h3 class="fw-bold mb-2">200+</h3>
+                    <p class="text-light">Formas Criadas</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card text-center p-4">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-smile fa-3x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <h3 class="fw-bold mb-2">98%</h3>
+                    <p class="text-light">Clientes Satisfeitos</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card text-center p-4">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-calendar fa-3x" style="color: var(--primary-orange);"></i>
+                    </div>
+                    <h3 class="fw-bold mb-2">10+</h3>
+                    <p class="text-light">Anos de Experiência</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-5 mt-5">
+        <div class="text-center">
+            <div class="card-custom p-5">
+                <h2 class="fw-bold mb-3">Quer Ver Seu Projeto Aqui?</h2>
+                <p class="text-light mb-4 lead">
+                    Entre em contato conosco e faça parte da nossa galeria de sucessos.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="@Url.Action("Index", "Contact")" class="btn btn-primary-custom btn-lg">
+                        <i class="fas fa-envelope me-2"></i>Iniciar Projeto
+                    </a>
+                    <a href="@Url.Action("Index", "Services")" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-tools me-2"></i>Ver Serviços
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
